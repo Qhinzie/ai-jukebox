@@ -1,0 +1,58 @@
+name: checks (lessons gates)
+
+# Lesson gates from Assignment 2 — run on every PR to main:
+#   1. XML/SVG + JSON well-formedness
+#   2. markdown code-fence pairing (no unclosed/tagged closers)
+#   3. local references in README.md and docs/ resolve to real files
+#   4. claims in docs vs real files (scripts/check_claims.py)
+#   5. gitleaks over FULL history (fetch-depth: 0), no secrets required
+#
+# Note on gitleaks: rule scanners cannot see short shared keys (Lesson 3) —
+# this gate catches new long-form secrets only; the exact-value check is the
+# LOCAL scripts/secret_sweep.py gate (needs .env, never runs in CI). The
+# class key already in history is baselined/known and tracked in
+# docs/SECURITY_HISTORY_CLEANUP.md (PLANNED); it does not fire any gitleaks
+# rule, so this workflow stays green while gating new secrets.
+#
+# Fresh-eyes (scripts/e2e_fresh_eyes.py) intentionally does NOT run here:
+# it needs the real .env and the class services, and a human browser for
+# the autoplay/audio parts. Run it locally before any final ZIP.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  checks: write
+  pull-requests: write
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout with full history (gitleaks needs all commits)
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install check dependencies
+        run: python -m pip install --quiet mutagen
+
+      - name: Validate artifacts (XML/JSON/fences/links)
+        run: python scripts/validate_artifacts.py
+
+      - name: Check claims (numbers in docs vs real files)
+        run: python scripts/check_claims.py
+
+      - name: Gitleaks (full history, redacted)
+        uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITLEAKS_LICENSE: ""
