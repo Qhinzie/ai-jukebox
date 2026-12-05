@@ -1,0 +1,25 @@
+# Credentials & secrets — never committed
+.env
+.env.*
+!.env.example
+class-endpoints.txt
+
+# Runtime media, user uploads & voice references — never committed
+runtime/
+uploads/
+voice_refs/
+library/
+*.log
+
+# Derived artifacts
+/FINAL_STARTER_PROMPT.md
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Editor / OS
+.DS_Store
+Thumbs.db
