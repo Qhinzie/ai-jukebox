@@ -1,0 +1,62 @@
+{
+  "samples": [
+    {
+      "id": "golden-hour-groove-305f18",
+      "title": "Golden Hour Groove",
+      "style": "pop",
+      "mood": "happy",
+      "duration_s": 60,
+      "vocal": true,
+      "lyrics": "[verse]\nSalt on our skin, the sky turns gold\nStories we’re told, more than we hold\nFootprints behind us in the sand\nLetting go of every demand\n[chorus]\nDancing in the waves at sunset light\nChasing away the fading night\nLaughter rising with the tide\nNowhere to be, nowhere to hide",
+      "theme": "A joyful celebration of friendship and movement as the sun sets over the ocean",
+      "cover_status": "ready",
+      "source": "sample",
+      "prompts": {
+        "music_tags": "upbeat modern pop with shimmering synths, warm acoustic guitar strumming, crisp drum machine beat, 120 BPM, bright and airy production",
+        "lyrics_prompt": "",
+        "cover_prompt": "A vibrant beach scene at sunset with three young friends silhouetted against a glowing orange and pink sky, jumping joyfully into turquoise ocean waves, golden sunlight reflecting off the water, high contrast, vivid colors, no text or objects containing writing"
+      },
+      "seed": 2024101,
+      "created_at": 1793245175
+    },
+    {
+      "id": "steamed-glass-3e8405",
+      "title": "Steamed Glass",
+      "style": "lo-fi",
+      "mood": "calm",
+      "duration_s": 45,
+      "vocal": false,
+      "lyrics": null,
+      "theme": "a quiet rainy morning, raindrops running down a window and a warm cup of tea",
+      "cover_status": "ready",
+      "source": "sample",
+      "prompts": {
+        "music_tags": "lo-fi hip hop with soft vinyl crackle, gentle piano chords, muted jazz guitar, slow tempo 75 BPM, cozy and relaxed atmosphere",
+        "lyrics_prompt": "",
+        "cover_prompt": "a close-up view of a foggy window pane with streaks of rain droplets sliding down the glass, blurred in the background is a wooden table holding a steaming ceramic mug with warm orange tones contrasting against cool blue-grey daylight outside, soft diffused natural lighting, minimalist composition"
+      },
+      "seed": 2024102,
+      "created_at": 1793245187
+    },
+    {
+      "id": "amber-path-83826a",
+      "title": "Amber Path",
+      "style": "folk",
+      "mood": "hopeful",
+      "duration_s": 60,
+      "vocal": true,
+      "lyrics": "[verse]\nDew on the grass, cool on my shoes\nThe world is waking, I’m walking loose\nGray turns to gold in the eastern sky\nStars fade away as the clouds drift by\n\n[chorus]\nHome is ahead where the light breaks through\nEvery step feels fresh and new\nIn the amber glow, the path is clear\nCarrying hope, drawing near",
+      "theme": "A solitary walk through a dew-covered meadow at dawn, finding peace in the quiet beauty of the rising sun.",
+      "cover_status": "ready",
+      "source": "sample",
+      "prompts": {
+        "music_tags": "gentle acoustic folk with fingerpicked nylon guitar and soft flute melody, warm and airy atmosphere, 90 BPM, mid-tempo strumming",
+        "lyrics_prompt": "",
+        "cover_prompt": "A lone figure walking away from the viewer along a dirt path through tall golden grasses, bathed in the warm orange and pink hues of a sunrise, soft lens flare, serene and peaceful atmosphere, natural lighting"
+      },
+      "seed": 2024103,
+      "created_at": 1793245201
+    }
+  ],
+  "note": "Curated sample songs live here (source=sample, served from /samples/<id>/). Each entry follows the song record contract from docs/contract.md minus audio_url/cover_url — those are derived from the entry id. Area 2 may add sample entries; keep this file small and curated."
+}
