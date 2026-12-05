@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Jukebox</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎵</text></svg>">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">🎵 AI Jukebox</div>
+    <div class="health" id="health" title="Class service status">
+      <span class="dot" id="h-qwen" data-name="Qwen"></span>
+      <span class="dot" id="h-flux" data-name="FLUX"></span>
+      <span class="dot" id="h-acestep" data-name="ACE-Step"></span>
+      <span class="dot" id="h-chatterbox" data-name="Chatterbox"></span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Create a song -->
+    <section class="panel create-panel" id="createPanel">
+      <h2>Create a song</h2>
+      <form id="createForm">
+        <div class="field">
+          <label for="title">Title <span class="hint">(optional — Qwen can invent one)</span></label>
+          <input id="title" type="text" maxlength="60" placeholder="e.g. Neon Heartbeat">
+        </div>
+        <div class="row">
+          <div class="field">
+            <label for="stylePreset">Style</label>
+            <select id="stylePreset">
+              <option value="pop" selected>Pop</option>
+              <option value="rock">Rock</option>
+              <option value="lo-fi hip hop">Lo-fi hip hop</option>
+              <option value="jazz">Jazz</option>
+              <option value="folk">Folk</option>
+              <option value="electronic">Electronic</option>
+              <option value="orchestral">Orchestral</option>
+              <option value="R&B">R&amp;B</option>
+            </select>
+            <input id="styleCustom" type="text" maxlength="60" placeholder="…or type your own style">
+          </div>
+          <div class="field">
+            <label for="moodPreset">Mood</label>
+            <select id="moodPreset">
+              <option value="happy" selected>Happy</option>
+              <option value="melancholy">Melancholy</option>
+              <option value="energetic">Energetic</option>
+              <option value="calm">Calm</option>
+              <option value="romantic">Romantic</option>
+              <option value="dark">Dark</option>
+              <option value="nostalgic">Nostalgic</option>
+            </select>
+            <input id="moodCustom" type="text" maxlength="60" placeholder="…or type your own mood">
+          </div>
+        </div>
+        <div class="row">
+          <div class="field grow">
+            <label for="duration">Duration: <span id="durationLabel">60</span>s <span class="hint">(30–180s)</span></label>
+            <input id="duration" type="range" min="30" max="180" step="5" value="60">
+            <small class="hint">Expected wait: roughly 1–5 minutes depending on the shared GPU queue.</small>
+          </div>
+          <div class="field">
+            <label for="vocal">Track type</label>
+            <select id="vocal">
+              <option value="true">Vocal (with AI lyrics)</option>
+              <option value="false">Instrumental</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label for="theme">Theme <span class="hint">(optional — what is the song about? max 200 chars)</span></label>
+          <input id="theme" type="text" maxlength="200" placeholder="e.g. a late-night drive through rain-soaked city streets">
+        </div>
+        <button type="submit" class="btn primary" id="generateBtn">🎛️ Generate song</button>
+      </form>
+
+      <div id="jobProgress" class="job-progress hidden"></div>
+      <div id="toasts" class="toasts"></div>
+    </section>
+
+    <!-- Library -->
+    <section class="panel">
+      <h2>Library <span class="count" id="libraryCount"></span>
+        <button type="button" class="ghost" id="refreshLibraryBtn" title="Refresh the library">↻ Refresh</button>
+      </h2>
+      <div id="library" class="grid">
+        <div class="empty">No songs yet — generate your first one above. 🎶</div>
+      </div>
+    </section>
+
+    <!-- Queue (visible before playback starts) -->
+    <section class="panel queue-panel hidden" id="queuePanel">
+      <h2>Queue <span class="count" id="queueCount"></span>
+        <button class="btn small primary" id="btnPlayQueue" type="button">▶ Play queue</button>
+        <button class="btn small" id="btnClearQueue" type="button">Clear</button></h2>
+      <div class="queue-tools">
+        <label class="voice-select">
+          <span class="voice-label">🎙️ DJ voice</span>
+          <select id="djVoiceSelect">
+            <option value="default">Default</option>
+            <option value="custom">Custom (upload 1–60s)</option>
+          </select>
+        </label>
+        <input type="file" id="djVoiceFile" accept=".mp3,.wav,.m4a,.aiff,.flac,.ogg,.aac" hidden>
+      </div>
+      <div id="queueList" class="queue-list"></div>
+    </section>
+  </main>
+
+  <!-- Now playing -->
+  <footer class="now-playing hidden" id="nowPlaying">
+    <img id="npCover" alt="cover" class="np-cover">
+    <div class="np-meta">
+      <div class="np-title" id="npTitle">—</div>
+      <div class="np-sub" id="npSub">—</div>
+      <button id="btnPlayQueueCta" class="btn small primary hidden" type="button">▶ Play queue</button>
+      <div class="np-queue" id="npQueue"></div>
+      <div id="djStatus" class="dj-status"></div>
+      <button id="btnIntroSkip" class="btn small hidden" title="Start the song now; the intro is saved for later">▶ Start the music now</button>
+    </div>
+    <div class="np-controls">
+      <button id="btnRestart" class="icon" title="Restart track">↺</button>
+      <button id="btnPrev" class="icon" title="Previous (queue)">⏮</button>
+      <button id="btnPlayPause" class="icon big" title="Play / pause">⏸</button>
+      <button id="btnNext" class="icon" title="Skip">⏭</button>
+    </div>
+  </footer>
+
+  <audio id="player" preload="auto"></audio>
+
+  <div id="djBadge" class="dj-badge hidden">🎙️ DJ</div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
